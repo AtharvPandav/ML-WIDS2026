@@ -1,0 +1,71 @@
+{
+  "roll": "25B0904",
+  "shapes": {
+    "X": [
+      40,
+      5
+    ],
+    "y": [
+      40
+    ],
+    "Xs": [
+      60,
+      3
+    ],
+    "ys": [
+      60
+    ]
+  },
+  "A1_theta_ols": [
+    -1.0329904247265376,
+    -0.8936676745606371,
+    2.7286338095076244,
+    -3.1512802102498805,
+    4.2413421822564255
+  ],
+  "A1_suspicious_coefficients": "x3 and x4 (near-collinear columns)",
+  "A2_condition_number_XtX": 47284.107145795526,
+  "A3_sigma2_mle": 0.8895596503806956,
+  "A3_sigma2_unbiased": 1.0166396004350808,
+  "A4_theta_ridge_lambda_1": [
+    -1.017524262497463,
+    -0.872748280818306,
+    2.658867675294911,
+    0.519975186033927,
+    0.5422525523219843
+  ],
+  "A4_ridge_over_ols_ratio": [
+    0.9850277777423068,
+    0.9765915291133073,
+    0.9744318442549451,
+    -0.16500442719839745,
+    0.12784928190667746
+  ],
+  "A5_L": 2.3825888175738337,
+  "A5_gd_iterations": 263503,
+  "A5_gd_converged": true,
+  "A5_final_gradient_norm": 9.999996262022745e-07,
+  "A5_norm_theta_after_300_eta_2.1_over_L": 351279725561.13855,
+  "C_checkpoints": {
+    "100": {
+      "theta_norm": 2.0815911546553614,
+      "loss": 0.0028017397672408097
+    },
+    "1000": {
+      "theta_norm": 2.9489133934690432,
+      "loss": 0.0003371172570437352
+    },
+    "10000": {
+      "theta_norm": 3.8976479624426035,
+      "loss": 3.974146239857575e-05
+    }
+  },
+  "D_gradient_check_before": 1.0,
+  "D_gradient_check_after": 1.3063627049386417e-11,
+  "D_buggy_loss_at_50_ones": NaN,
+  "D_fixed_loss_at_50_ones": 5.82211858544113,
+  "D_bug_explanations": [
+    "The supplied gradient uses y-p, but the derivative of binary cross-entropy is X.T@(p-y)/n, so its sign is reversed.",
+    "Computing log(sigmoid(z)) and log(1-sigmoid(z)) directly is numerically unstable when sigmoid rounds to 0 or 1; use logaddexp(0,z)-y*z."
+  ]
+}
